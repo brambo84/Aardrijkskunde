@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proefexamen Aardrijkskunde</title>
+<style>
+:root{--bg:#eef4f1;--card:#fff;--ink:#1f2328;--muted:#5d646e;--line:#d8e2dc;--acc:#2c7a5b;--acc-ink:#fff;--soft:#e1f0e8;
+--ok:#1d7a46;--okbg:#e7f4ec;--bad:#b42318;--badbg:#fdecea;--nvt:#6b6f76;--nvtbg:#eef0f2;
+--grid:#c9d4cf;--eq:#c0392b;--pm:#2e8b57;--pt:#1f5fa8;--land:#f3efe2}
+@media (prefers-color-scheme:dark){:root{--bg:#131816;--card:#1e2421;--ink:#ecebe7;--muted:#a3aca7;--line:#333c37;--acc:#6cc79f;--acc-ink:#0e1a14;--soft:#1f3329;
+--ok:#4cc38a;--okbg:#16342a;--bad:#f2786c;--badbg:#3b1d1b;--nvt:#a3a7ae;--nvtbg:#2a2d31;
+--grid:#3d4843;--eq:#f2786c;--pm:#6cc79f;--pt:#7fb2ef;--land:#2a2a22}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+header h1{font-size:1.15rem;margin:0}
+header span{color:var(--muted);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+h2{margin:0 0 8px;font-size:1.4rem}
+p{margin:.4em 0 .8em}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+ul.topics{margin:.3em 0 1em;padding-left:1.2em}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .2s}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;color:var(--acc);background:var(--soft);padding:2px 9px;border-radius:99px;margin-bottom:8px}
+.qtext{font-size:1.05rem}
+.choices{display:grid;gap:8px;margin-top:12px}
+.choice{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:12px}
+.choice .k{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.choice.sel{border-color:var(--acc);background:var(--soft)}
+.choice.sel .k{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.numrow{display:flex;align-items:center;gap:10px;margin-top:12px}
+.numrow input{font:inherit;max-width:200px;width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.numrow input:focus{outline:none;border-color:var(--acc)}
+.hint{font-size:.85rem;color:var(--muted);margin-top:6px}
+.nvtbtn{margin-top:12px;width:100%;text-align:left;border-style:dashed;color:var(--muted);font-size:.92rem;padding:10px 12px}
+.nvtbtn.sel{border-style:solid;border-color:var(--nvt);background:var(--nvtbg);color:var(--ink)}
+svg.fig{display:block;width:100%;max-width:440px;height:auto;margin:12px auto 4px}
+svg.fig text{font:600 12px system-ui,sans-serif}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.dots button{width:34px;height:34px;padding:0;font-size:.8rem;border-radius:8px}
+.dots button.dans{background:var(--soft);border-color:var(--acc)}
+.dots button.nv{background:var(--nvtbg);border-color:var(--nvt)}
+.dots button.cur{outline:2px solid var(--acc);outline-offset:1px}
+.score{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px}
+.tbl td{padding:6px 0;border-bottom:1px solid var(--line)}
+.tbl td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rev{border-left:4px solid var(--line);margin-top:14px}
+.rev.ok{border-left-color:var(--ok)}
+.rev.bad{border-left-color:var(--bad)}
+.rev.nv{border-left-color:var(--nvt)}
+.verd{font-weight:700}
+.ok .verd{color:var(--ok)}
+.bad .verd{color:var(--bad)}
+.nv .verd{color:var(--nvt)}
+.ans{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.95rem;background:var(--bg)}
+.rev.ok .ans.mine{background:var(--okbg)}
+.rev.bad .ans.mine{background:var(--badbg)}
+.rev.nv .ans.mine{background:var(--nvtbg)}
+.ans.right{background:var(--okbg)}
+.uitleg{margin-top:10px;font-size:.93rem;color:var(--muted)}
+.hist{font-size:.9rem;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Proefexamen Aardrijkskunde</h1><span>1ste jaar</span></header>
+  <main id="app"></main>
+</div>
+<script>
+'use strict';
+/* ===== Instellingen ===== */
+const NTFY_TOPIC = 'ak1plus-wt8uib3vkn';   // uitslagen gaan naar https://ntfy.sh/<topic>
+const KEY = 'ak1_';                          // voorvoegsel voor de opslag in de browser
+const TOPICS = {
+  A:'Kaarten en legende', B:'Landschap', C:'Oriënteren en situeren', D:'Referentiekaart België',
+  E:'Werelddelen en oceanen', F:'Europa en de EU', G:'Het wereldgradennet', H:'Halfronden'
+};
+const QUOTA = {A:3, B:2, C:5, D:4, E:3, F:2, G:4, H:2};   // 25 vragen
+const NVT = 'nvt';
+
+/* ===== Hulpfuncties ===== */
+const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pickN = (a,n) => shuffle(a).slice(0,n);
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain = s => String(s).replace(/<\/?(br|div|p|li|ul|ol|table|tr|td|th)\b[^>]*>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+
+function mc(text, correct, wrong, uitleg, svg, n=3){
+  const w=[...new Set(wrong)].filter(x=>x!==correct);
+  const ch=shuffle([correct,...pickN(w,n)]);
+  return {type:'mc', text, choices:ch, correct:ch.indexOf(correct), uitleg, svg};
+}
+function fixed(text, choices, correctIdx, uitleg, svg){ return {type:'mc', text, choices, correct:correctIdx, uitleg, svg}; }
+const tf = (text, truth, uitleg) => fixed('<b>Waar of onwaar?</b> '+text, ['Waar','Onwaar'], truth?0:1, uitleg);
+function num(text, answer, unit, uitleg){ return {type:'num', text, answer, unit, uitleg}; }
+
+/* ===== Windrichtingen ===== */
+/* volgorde rond de windroos; dx,dy in schermcoördinaten (y naar beneden) */
+const DIRS = [['noorden',0,-1],['noordoosten',1,-1],['oosten',1,0],['zuidoosten',1,1],['zuiden',0,1],['zuidwesten',-1,1],['westen',-1,0],['noordwesten',-1,-1]];
+/* foute keuzes: nooit een buurrichting, zodat er maar één goed antwoord is */
+const farDirs = i => DIRS.map((d,j)=>[d[0],Math.min((i-j+8)%8,(j-i+8)%8)]).filter(x=>x[1]>=2).map(x=>x[0]);
+const svgW = (w,h,inner) => `<svg class="fig" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const noordpijl = (x,y) => `<line x1="${x}" y1="${y+26}" x2="${x}" y2="${y+4}" stroke="var(--ink)" stroke-width="2"/><polygon points="${x},${y} ${x-5},${y+10} ${x+5},${y+10}" fill="var(--ink)"/><text x="${x}" y="${y+40}" text-anchor="middle" fill="var(--ink)">N</text>`;
+function puntFig(i){ /* plaats A ten opzichte van plaats B */
+  const [,dx,dy]=DIRS[i], d=dx&&dy?55:72, bx=150, by=115, ax=bx+dx*d, ay=by+dy*d;
+  return svgW(300,230, `<rect x="4" y="4" width="292" height="222" rx="10" fill="var(--land)" stroke="var(--grid)"/>`+noordpijl(272,12)+
+    `<circle cx="${bx}" cy="${by}" r="6" fill="var(--ink)"/><text x="${bx+10}" y="${by+18}" fill="var(--ink)">B</text>`+
+    `<circle cx="${ax}" cy="${ay}" r="6" fill="var(--pt)"/><text x="${ax+10}" y="${ay-8}" fill="var(--pt)">A</text>`);
+}
+function gebiedFig(i){ /* plaats P in een groter gebied; i = -1 is het midden */
+  const cx=150, cy=110, [,dx,dy]=i<0?[0,0,0]:DIRS[i], px=cx+dx*95, py=cy+dy*62;
+  return svgW(300,220, `<path d="M30 40 Q60 12 150 20 Q250 14 272 45 Q290 110 268 178 Q210 206 150 198 Q70 206 32 178 Q12 110 30 40Z" fill="var(--land)" stroke="var(--ink)" stroke-width="1.5"/>`+
+    noordpijl(284,4)+
+    `<circle cx="${px}" cy="${py}" r="6" fill="var(--pt)"/><text x="${px+9}" y="${py-8}" fill="var(--pt)">P</text>`);
+}
+const LIJNEN = [['noord–zuid',0,1],['west–oost',1,0],['zuidwest–noordoost',1,-1],['noordwest–zuidoost',1,1]];
+function lijnFig(k){
+  const [,dx,dy]=LIJNEN[k], L=dx&&dy?70:90, cx=150, cy=110;
+  return svgW(300,220, `<rect x="4" y="4" width="292" height="212" rx="10" fill="var(--land)" stroke="var(--grid)"/>`+noordpijl(272,10)+
+    `<path d="M${cx-dx*L} ${cy-dy*L} Q${cx+dy*12} ${cy-dx*12} ${cx+dx*L} ${cy+dy*L}" fill="none" stroke="var(--pt)" stroke-width="4" stroke-linecap="round"/>`+
+    `<circle cx="${cx-dx*L}" cy="${cy-dy*L}" r="4" fill="var(--ink)"/><circle cx="${cx+dx*L}" cy="${cy+dy*L}" r="4" fill="var(--ink)"/>`);
+}
+
+/* ===== Gradennet ===== */
+const gx = lon => 20+(lon+180)*0.9, gy = lat => 14+(90-lat)*0.9;
+function gradFig(lat,lon){
+  let s=`<rect x="${gx(-180)}" y="${gy(90)}" width="324" height="162" fill="var(--land)" stroke="var(--ink)"/>`;
+  for(let a=-60;a<=60;a+=30) if(a) s+=`<line x1="${gx(-180)}" y1="${gy(a)}" x2="${gx(180)}" y2="${gy(a)}" stroke="var(--grid)"/><text x="${gx(-180)-3}" y="${gy(a)+4}" text-anchor="end" fill="var(--muted)" style="font-size:9px">${Math.abs(a)}°</text>`;
+  for(let o=-150;o<=150;o+=30) if(o) s+=`<line x1="${gx(o)}" y1="${gy(90)}" x2="${gx(o)}" y2="${gy(-90)}" stroke="var(--grid)"/><text x="${gx(o)}" y="${gy(90)-3}" text-anchor="middle" fill="var(--muted)" style="font-size:9px">${Math.abs(o)}°</text>`;
+  s+=`<line x1="${gx(-180)}" y1="${gy(0)}" x2="${gx(180)}" y2="${gy(0)}" stroke="var(--eq)" stroke-width="2.5"/><text x="${gx(-180)-3}" y="${gy(0)+4}" text-anchor="end" fill="var(--eq)" style="font-size:9px">0°</text>`+
+     `<line x1="${gx(0)}" y1="${gy(90)}" x2="${gx(0)}" y2="${gy(-90)}" stroke="var(--pm)" stroke-width="2.5"/><text x="${gx(0)}" y="${gy(90)-3}" text-anchor="middle" fill="var(--pm)" style="font-size:9px">0°</text>`+
+     `<text x="${gx(180)-4}" y="${gy(0)-5}" text-anchor="end" fill="var(--eq)" style="font-size:10px">evenaar</text>`+
+     `<text x="${gx(0)+4}" y="${gy(-90)-5}" fill="var(--pm)" style="font-size:10px">nulmeridiaan</text>`+
+     `<text x="${gx(0)}" y="${gy(-90)+14}" text-anchor="middle" fill="var(--muted)" style="font-size:10px">← west · oost →</text>`+
+     `<text x="${gx(-180)+4}" y="${gy(90)+12}" fill="var(--muted)" style="font-size:10px">↑ noord</text><text x="${gx(-180)+4}" y="${gy(-90)-5}" fill="var(--muted)" style="font-size:10px">↓ zuid</text>`;
+  if(lat!=null) s+=`<circle cx="${gx(lon)}" cy="${gy(lat)}" r="5" fill="var(--pt)"/><text x="${gx(lon)+7}" y="${gy(lat)-6}" fill="var(--pt)">P</text>`;
+  return svgW(360,196,s);
+}
+const ligging = (lat,lon) => `${Math.abs(lat)}° ${lat>0?'noord':'zuid'}, ${Math.abs(lon)}° ${lon>0?'oost':'west'}`;
+
+/* ===== Gegevens ===== */
+const PLV = [
+ ['een kerk','punt'],['een windmolen','punt'],['een kerktoren','punt'],['een watertoren','punt'],
+ ['een weg','lijn'],['een spoorweg','lijn'],['een rivier','lijn'],['een kanaal','lijn'],['een bomenrij','lijn'],['een autosnelweg','lijn'],
+ ['een naaldbos','vlak'],['een akker','vlak'],['een weiland','vlak'],['een meer','vlak'],['een woonwijk','vlak'],['een industriezone','vlak']
+];
+const PLVNAAM = {punt:'Puntvormig',lijn:'Lijnvormig',vlak:'Vlakvormig'};
+const FACTOR = [
+ [['akkers','weiden','boomgaarden'],'Landbouw'],
+ [['een groeve','een graafmachine','fabrieken'],'Industrie en ontginning'],
+ [['woonwijken','huizen'],'Wonen'],
+ [['wegen','een spoorweg','een kanaal'],'Verkeer en vervoer'],
+ [['een golfterrein','een pretpark','fietspaden in een natuurgebied'],'Recreatie en toerisme']
+];
+const EWEG = [
+ ['E40','Oostende – Brugge – Gent – Brussel – Luik'],
+ ['E19','Antwerpen – Brussel (en verder naar Bergen)'],
+ ['E17','Antwerpen – Gent – Kortrijk'],
+ ['E313','Antwerpen – Hasselt – Luik'],
+ ['E411','Brussel – Namen – Aarlen (Luxemburg)'],
+ ['E42','Bergen – Charleroi – Namen – Luik'],
+ ['E314','Leuven – Genk (richting Aken)'],
+ ['E25','Luik – Bastenaken (richting Luxemburg)']
+];
+const RIVIER = [
+ ['de Schelde','Gent en Antwerpen'],['de Maas','Namen en Luik'],['de Leie','Kortrijk en Gent'],['de Samber','Charleroi en Namen'],['de Dender','Aalst en Dendermonde']
+];
+const GEWEST = [['Brugge','het Vlaams Gewest'],['Gent','het Vlaams Gewest'],['Hasselt','het Vlaams Gewest'],['Mol','het Vlaams Gewest'],['Namen','het Waals Gewest'],['Luik','het Waals Gewest'],['Charleroi','het Waals Gewest'],['Bergen','het Waals Gewest'],['Brussel','het Brussels Hoofdstedelijk Gewest']];
+const EU = ['België','Bulgarije','Cyprus','Denemarken','Duitsland','Estland','Finland','Frankrijk','Griekenland','Hongarije','Ierland','Italië','Kroatië','Letland','Litouwen','Luxemburg','Malta','Nederland','Oostenrijk','Polen','Portugal','Roemenië','Slovenië','Slowakije','Spanje','Tsjechië','Zweden'];
+const NIETEU = ['Noorwegen','Zwitserland','het Verenigd Koninkrijk','IJsland','Servië','Oekraïne','Turkije','Albanië'];
+const SITU = [
+ ['Duitsland ligt ten ___ van België.',2],['Nederland ligt ten ___ van België.',0],['Frankrijk ligt ten ___ van België.',4],
+ ['Italië ligt ten ___ van Portugal.',2],['IJsland ligt in het ___ van Europa.',7],['Griekenland ligt in het ___ van Europa.',3],
+ ['Noorwegen ligt in het ___ van Europa.',0],['Mol ligt in het ___ van de provincie Antwerpen.',2],['Oostende ligt in het ___ van België.',7]
+];
+const HALF = [['China',1,1],['Australië',0,1],['Egypte',1,1],['Bolivia',0,0],['India',1,1],['Mexico',1,0],['Madagaskar',0,1],['Canada',1,0],['Japan',1,1],['Argentinië',0,0],['Zuid-Afrika',0,1],['België',1,1],['Nieuw-Zeeland',0,1],['Chili',0,0],['de Verenigde Staten',1,0]];
+const HALFKEUZE = ['Noordelijk en oostelijk halfrond','Noordelijk en westelijk halfrond','Zuidelijk en oostelijk halfrond','Zuidelijk en westelijk halfrond'];
+const CIRKELS = [['de evenaar','0°'],['de kreeftskeerkring','23,5° ten noorden van de evenaar'],['de steenbokskeerkring','23,5° ten zuiden van de evenaar'],['de noordpoolcirkel','66,5° ten noorden van de evenaar'],['de zuidpoolcirkel','66,5° ten zuiden van de evenaar']];
+
+/* ===== Vragenbank ===== */
+const BANK = {
+A:[
+ ()=>mc('Wat is een <b>legende</b>?','Een lijst met de verklaring van de symbolen en kleuren op de kaart',
+   ['De naam van de maker van de kaart','Een verhaal over de streek op de kaart','De afstand op de kaart in het echt'],
+   'Een legende is een lijst met de verklaringen van de symbolen en kleuren die op de kaart voorkomen.'),
+ ()=>{ const e=pick(PLV);
+   return fixed(`Hoe teken je <b>${e[0]}</b> op een kaart?`, ['Puntvormig','Lijnvormig','Vlakvormig'], ['punt','lijn','vlak'].indexOf(e[1]),
+     'Puntvormig: een klein element, met een symbool (kerk, windmolen). Lijnvormig: lang en smal (weg, spoorweg, rivier). Vlakvormig: een oppervlakte (bos, akker, meer).'); },
+ ()=>{ const e=pick(PLV);
+   return fixed(`Wat voor landschapselement is <b>${e[0]}</b>?`, ['Puntvormig','Lijnvormig','Vlakvormig'], ['punt','lijn','vlak'].indexOf(e[1]),
+     'Puntvormig: een klein element, met een symbool (kerk, windmolen). Lijnvormig: lang en smal (weg, spoorweg, rivier). Vlakvormig: een oppervlakte (bos, akker, meer).'); },
+ ()=>{ const k=pick(['punt','lijn','vlak']), goed=pick(PLV.filter(e=>e[1]===k));
+   return mc(`Welk landschapselement is <b>${PLVNAAM[k].toLowerCase()}</b>?`, cap(goed[0]), PLV.filter(e=>e[1]!==k).map(e=>cap(e[0])),
+     `${cap(goed[0])} is ${PLVNAAM[k].toLowerCase()}.`); },
+ ()=>mc('Wat is een <b>referentiekaart</b>?','Een kaart met de belangrijkste punten en lijnen van een gebied',
+   ['Een luchtfoto van je school','Een kaart met alle straten en huizen','Een kaart zonder legende'],
+   'Een referentiekaart is een kaart met de elementaire (belangrijke) punten en lijnen van het gebied. Die moet je kennen zonder atlas.'),
+ ()=>mc('Hoe ontstaat een (topografische) kaart?','Men vertrekt van luchtfoto’s en tekent de landschapselementen vereenvoudigd, met symbolen en kleuren.',
+   ['Men tekent alles uit het hoofd.','Men maakt een foto vanop een berg.','Men neemt een satellietfoto zonder iets te veranderen.'],
+   'Een kaart is een vereenvoudigde tekening van het landschap van bovenaf, gemaakt met behulp van luchtfoto’s. Symbolen en kleuren worden uitgelegd in de legende.'),
+],
+B:[
+ ()=>{ const f=pick(FACTOR), els=pickN(f[0],2);
+   return mc(`Bij welke <b>landschapsvormende factor</b> horen deze landschapselementen: ${els.join(' en ')}?`, f[1], FACTOR.map(x=>x[1]),
+     'De mens vormt het landschap: landbouw (akkers, weiden), industrie en ontginning (groeves, fabrieken), wonen (woonwijken), verkeer (wegen, spoorwegen, kanalen), recreatie (pretparken, golfterreinen).'); },
+ ()=>{ const f=pick(FACTOR), els=pickN(f[0],2);
+   return mc(`Bij welke <b>landschapsvormende factor</b> horen deze landschapselementen: ${els.join(' en ')}?`, f[1], FACTOR.map(x=>x[1]),
+     'De mens vormt het landschap: landbouw (akkers, weiden), industrie en ontginning (groeves, fabrieken), wonen (woonwijken), verkeer (wegen, spoorwegen, kanalen), recreatie (pretparken, golfterreinen).'); },
+ ()=>mc('Wat is het verschil tussen een <b>landschapsvormende factor</b> en een <b>landschapselement</b>?','De factor is de oorzaak (bv. landbouw), het element is wat je ziet in het landschap (bv. een akker).',
+   ['Er is geen verschil.','Een factor zie je in het landschap, een element is de oorzaak.','Een factor is altijd natuurlijk, een element altijd door de mens gemaakt.'],
+   'Landschapsvormende factor = wat het landschap vormt, bv. landbouw of industrie. Landschapselement = wat je ziet, bv. akkers, een groeve, windmolens.'),
+],
+C:[
+ ()=>{ const l=Math.random()<.5;
+   return mc(`Wat betekent <b>${l?'lokaliseren':'oriënteren'}</b>?`, l?'Je positie bepalen ten opzichte van de landschapselementen om je heen':'Je kaart zo draaien dat ze overeenkomt met de werkelijkheid',
+     [l?'Je kaart zo draaien dat ze overeenkomt met de werkelijkheid':'Je positie bepalen ten opzichte van de landschapselementen om je heen','Een legende maken bij een kaart','De schaal van een kaart berekenen'],
+     'Lokaliseren = je positie bepalen ten opzichte van wat er om je heen is. Oriënteren = de kaart zo draaien dat ze overeenkomt met de werkelijkheid.'); },
+ ()=>{ const i=rnd(0,7);
+   return mc('Bekijk de kaart. Waar ligt plaats A ten opzichte van plaats B?<br>Plaats A ligt ten ___ van plaats B.', DIRS[i][0], farDirs(i),
+     'Leg een (denkbeeldige) windroos op plaats B en lees af in welke richting A ligt: plaats A ligt ten '+DIRS[i][0]+' van plaats B.', puntFig(i)); },
+ ()=>{ const i=rnd(0,7);
+   return mc('Bekijk de kaart. Waar ligt plaats A ten opzichte van plaats B?<br>Plaats A ligt ten ___ van plaats B.', DIRS[i][0], farDirs(i),
+     'Leg een (denkbeeldige) windroos op plaats B en lees af in welke richting A ligt: plaats A ligt ten '+DIRS[i][0]+' van plaats B.', puntFig(i)); },
+ ()=>{ const i=rnd(-1,7), ans=i<0?'in het midden':'in het '+DIRS[i][0];
+   const opts=i<0?['in het noorden','in het oosten','in het zuiden','in het westen']:farDirs(i).map(d=>'in het '+d).concat(['in het midden']);
+   return mc('Bekijk de kaart. Waar ligt plaats P in het gebied?<br>Plaats P ligt ___ van het gebied.', ans, opts,
+     'Leg een (denkbeeldige) windroos in het midden van het gebied en lees af waar P ligt: '+ans+'.', gebiedFig(i)); },
+ ()=>{ const k=rnd(0,3);
+   return fixed('Bekijk de kaart. Welk verloop heeft de blauwe lijn?', LIJNEN.map(l=>cap(l[0])), k,
+     'Leg een (denkbeeldige) windroos in het midden van de lijn en lees de 2 windrichtingen af: een '+LIJNEN[k][0]+'-verloop.', lijnFig(k)); },
+ ()=>{ const s=pick(SITU), d=DIRS[s[1]][0];
+   return mc(s[0].replace('___','…'), d, farDirs(s[1]), s[0].replace('___',d)); },
+ ()=>mc('Je zegt: “Plaats A ligt <b>ten</b> noorden van plaats B.” Waar leg je dan de denkbeeldige windroos?','Op plaats B, de plaats waarmee je vergelijkt',
+   ['Op plaats A','In het midden van het gebied','In het midden tussen A en B'],
+   '“Ten noorden van” = een plaats ten opzichte van een andere plaats: windroos op B. “In het noorden van” = een plaats in een groter gebied: windroos in het midden van het gebied.'),
+],
+D:[
+ ()=>{ const e=pick(EWEG);
+   return mc(`Welke weg loopt van <b>${e[1]}</b>?`, e[0], EWEG.map(x=>x[0]), `De ${e[0]} loopt ${e[1]}.`); },
+ ()=>{ const e=pick(EWEG);
+   return mc(`Waar loopt de <b>${e[0]}</b>?`, e[1], EWEG.map(x=>x[1]), `De ${e[0]} loopt ${e[1]}.`); },
+ ()=>{ const r=pick(RIVIER);
+   return mc(`Welke rivier stroomt door <b>${r[1]}</b>?`, cap(r[0]), RIVIER.map(x=>cap(x[0])), `${cap(r[0])} stroomt door ${r[1]}.`); },
+ ()=>{ const g=pick(GEWEST);
+   return fixed(`In welk gewest ligt <b>${g[0]}</b>?`, ['Het Vlaams Gewest','Het Waals Gewest','Het Brussels Hoofdstedelijk Gewest'], ['het Vlaams Gewest','het Waals Gewest','het Brussels Hoofdstedelijk Gewest'].indexOf(g[1]),
+     `${g[0]} ligt in ${g[1]}. België heeft 3 gewesten: het Vlaams, het Waals en het Brussels Hoofdstedelijk Gewest.`); },
+ ()=>mc('Aan welke zee grenst België?','De Noordzee',['De Middellandse Zee','De Oostzee','De Zwarte Zee'],'België heeft een kust aan de Noordzee, van De Panne tot Knokke.'),
+ ()=>mc('De provincie Namen ligt ten zuiden van de provincie …','Waals-Brabant',['West-Vlaanderen','Limburg','Antwerpen'],'Waals-Brabant ligt ten noorden van Namen.'),
+ ()=>mc('Welk van deze gemeenten is een <b>buurgemeente van Mol</b>?', pick(['Dessel','Balen','Geel','Meerhout','Retie']), ['Gent','Brugge','Leuven','Mechelen','Kortrijk'],
+   'De buurgemeenten van Mol zijn onder meer Dessel, Retie, Geel, Meerhout en Balen.'),
+ ()=>mc('Welk kanaal loopt door <b>Mol</b>?','Het kanaal Bocholt-Herentals',['Het Albertkanaal','Het kanaal Gent-Terneuzen','Het kanaal Brussel-Charleroi'],
+   'Door Mol lopen het kanaal Bocholt-Herentals en het kanaal Dessel-Kwaadmechelen.'),
+],
+E:[
+ ()=>num('Hoeveel <b>werelddelen</b> staan er op de referentiekaart van de wereld?', 7, 'werelddelen',
+   'Noord-Amerika, Zuid-Amerika, Europa, Azië, Afrika, Oceanië en Antarctica.'),
+ ()=>{ const q=pick([['Welk werelddeel ligt ten zuiden van Europa, aan de overkant van de Middellandse Zee?','Afrika'],['Welk werelddeel ligt rond de zuidpool?','Antarctica'],['Bij welk werelddeel hoort Australië?','Oceanië'],['Welk werelddeel ligt ten oosten van Europa en is het grootste?','Azië'],['Welk werelddeel ligt ten zuiden van Noord-Amerika?','Zuid-Amerika']]);
+   return mc(q[0], q[1], ['Noord-Amerika','Zuid-Amerika','Europa','Azië','Afrika','Oceanië','Antarctica'], `${q[1]}.`); },
+ ()=>{ const q=pick([['Welke oceaan ligt tussen Europa en Afrika enerzijds en Amerika anderzijds?','De Atlantische Oceaan'],['Welke oceaan ligt tussen Afrika en Australië?','De Indische Oceaan'],['Welke oceaan ligt tussen Azië en Amerika en is de grootste?','De Grote of Stille Oceaan']]);
+   return mc(q[0], q[1], ['De Atlantische Oceaan','De Indische Oceaan','De Grote of Stille Oceaan','De Noordzee'], 'Atlantische Oceaan: tussen Europa/Afrika en Amerika. Indische Oceaan: tussen Afrika, Azië en Australië. Grote of Stille Oceaan: tussen Azië/Australië en Amerika.'); },
+ ()=>{ const q=pick([['België ligt in welk werelddeel?','Europa'],['Egypte ligt in welk werelddeel?','Afrika'],['Brazilië ligt in welk werelddeel?','Zuid-Amerika'],['Canada ligt in welk werelddeel?','Noord-Amerika'],['China ligt in welk werelddeel?','Azië']]);
+   return mc(q[0], q[1], ['Noord-Amerika','Zuid-Amerika','Europa','Azië','Afrika','Oceanië'], `${q[1]}.`); },
+],
+F:[
+ ()=>{ const lid=Math.random()<.5, land=lid?pick(EU):pick(NIETEU);
+   return fixed(`Is <b>${land}</b> lid van de Europese Unie?`, ['Ja','Nee'], lid?0:1, lid?`${cap(land)} is een van de 27 lidstaten van de EU.`:`${cap(land)} ligt in Europa, maar is geen lid van de EU.`); },
+ ()=>{ const lid=Math.random()<.5, land=lid?pick(EU):pick(NIETEU);
+   return fixed(`Is <b>${land}</b> lid van de Europese Unie?`, ['Ja','Nee'], lid?0:1, lid?`${cap(land)} is een van de 27 lidstaten van de EU.`:`${cap(land)} ligt in Europa, maar is geen lid van de EU.`); },
+ ()=>num('Hoeveel lidstaten telt de <b>Europese Unie</b>?', 27, 'landen', 'De EU heeft 27 lidstaten.'),
+ ()=>mc('Wat is het verschil tussen <b>Europa</b> en de <b>Europese Unie</b>?','Europa is een geografische regio, de EU is een groep landen die samenwerken op economisch vlak.',
+   ['Er is geen verschil.','De EU is groter dan Europa.','Europa is een land, de EU is een werelddeel.'],
+   'Europa = geografische regio (werelddeel). Europese Unie = groep van landen die samenwerken op economisch vlak. Niet alle Europese landen zijn lid.'),
+],
+G:[
+ ()=>{ const c=pick(CIRKELS);
+   return mc(`Waar ligt <b>${c[0]}</b>?`, c[1], CIRKELS.map(x=>x[1]), 'Evenaar 0°. Kreefts- en steenbokskeerkring 23,5° (noord en zuid). Noord- en zuidpoolcirkel 66,5° (noord en zuid).'); },
+ ()=>{ const c=pick(CIRKELS.slice(1));
+   return mc(`Welke cirkel ligt op <b>${c[1]}</b>?`, cap(c[0]), CIRKELS.map(x=>cap(x[0])), 'Evenaar 0°. Kreefts- en steenbokskeerkring 23,5° (noord en zuid). Noord- en zuidpoolcirkel 66,5° (noord en zuid).'); },
+ ()=>{ const b=Math.random()<.5;
+   return mc(`Wat zijn <b>${b?'breedtecirkels (parallellen)':'lengtelijnen (meridianen)'}</b>?`, b?'Cirkels die evenwijdig met de evenaar lopen':'Halve cirkels die van de noordpool naar de zuidpool lopen',
+     [b?'Halve cirkels die van de noordpool naar de zuidpool lopen':'Cirkels die evenwijdig met de evenaar lopen','Lijnen die de grenzen tussen landen aangeven','Lijnen die de tijdzones aangeven'],
+     'Breedtecirkels (parallellen) lopen evenwijdig met de evenaar. Lengtelijnen (meridianen) lopen, net als de nulmeridiaan, van pool tot pool. Samen vormen ze het wereldgradennet.'); },
+ ()=>{ const e=Math.random()<.5;
+   return mc(`Wat verdeelt <b>${e?'de evenaar':'de nulmeridiaan'}</b>?`, e?'De aarde in een noordelijk en een zuidelijk halfrond':'De aarde in een oostelijk en een westelijk halfrond',
+     [e?'De aarde in een oostelijk en een westelijk halfrond':'De aarde in een noordelijk en een zuidelijk halfrond','De aarde in vier werelddelen','Europa in twee helften'],
+     'De evenaar verdeelt de aarde in het noordelijk en zuidelijk halfrond. De nulmeridiaan verdeelt ze in het oostelijk en westelijk halfrond. Beide liggen op 0°.'); },
+ ()=>{ const d=pick([10,20,30,40,50,60]), z=Math.random()<.5;
+   return mc(`Een breedtecirkel ligt <b>${d}° ten ${z?'zuiden':'noorden'} van de evenaar</b>. Hoe noteer je dat?`, `${d}° ${z?'zuid':'noord'}`, [`${d}° ${z?'noord':'zuid'}`,`${d}° oost`,`${d}° west`],
+     `Een breedtecirkel koppel je aan de evenaar: noord of zuid. Oost en west horen nooit bij een breedteligging, alleen bij een lengteligging.`); },
+ ()=>tf('Bij een lengteligging (lengtelijn) kan je “noord” of “zuid” gebruiken.', false, 'Onwaar. Noord en zuid horen bij de breedte (ten opzichte van de evenaar). Oost en west horen bij de lengte (ten opzichte van de nulmeridiaan).'),
+ ()=>{ const lat=pick([-60,-30,30,60]), lon=pick([-150,-120,-90,-60,-30,30,60,90,120,150]);
+   const goed=ligging(lat,lon), fout=[ligging(-lat,lon),ligging(lat,-lon),ligging(-lat,-lon)];
+   return mc('Bekijk het gradennet. Wat is de ligging van punt P?', goed, fout,
+     `P ligt ${Math.abs(lat)}° ten ${lat>0?'noorden':'zuiden'} van de evenaar en ${Math.abs(lon)}° ten ${lon>0?'oosten':'westen'} van de nulmeridiaan: ${goed}. In je cursus schrijf je dat kort, bv. 20°N.`, gradFig(lat,lon)); },
+ ()=>{ const lat=pick([-60,-30,30,60]), lon=pick([-150,-120,-90,-60,-30,30,60,90,120,150]);
+   const goed=ligging(lat,lon), fout=[ligging(-lat,lon),ligging(lat,-lon),ligging(-lat,-lon)];
+   return mc('Bekijk het gradennet. Wat is de ligging van punt P?', goed, fout,
+     `P ligt ${Math.abs(lat)}° ten ${lat>0?'noorden':'zuiden'} van de evenaar en ${Math.abs(lon)}° ten ${lon>0?'oosten':'westen'} van de nulmeridiaan: ${goed}. In je cursus schrijf je dat kort, bv. 20°N.`, gradFig(lat,lon)); },
+],
+H:[
+ ()=>{ const h=pick(HALF), idx=(h[1]?0:2)+(h[2]?0:1);
+   return fixed(`In welke halfronden ligt <b>${h[0]}</b>?`, HALFKEUZE, idx, `${cap(h[0])} ligt ${h[1]?'ten noorden':'ten zuiden'} van de evenaar en ${h[2]?'ten oosten':'ten westen'} van de nulmeridiaan: ${HALFKEUZE[idx].toLowerCase()}.`); },
+ ()=>{ const h=pick(HALF), idx=(h[1]?0:2)+(h[2]?0:1);
+   return fixed(`In welke halfronden ligt <b>${h[0]}</b>?`, HALFKEUZE, idx, `${cap(h[0])} ligt ${h[1]?'ten noorden':'ten zuiden'} van de evenaar en ${h[2]?'ten oosten':'ten westen'} van de nulmeridiaan: ${HALFKEUZE[idx].toLowerCase()}.`); },
+ ()=>{ const lat=pick([-60,-30,30,60]), lon=pick([-150,-90,-30,30,90,150]), idx=(lat>0?0:2)+(lon>0?0:1);
+   return fixed('Bekijk het gradennet. In welke halfronden ligt punt P?', HALFKEUZE, idx, `P ligt ${lat>0?'boven':'onder'} de evenaar en ${lon>0?'rechts':'links'} van de nulmeridiaan: ${HALFKEUZE[idx].toLowerCase()}.`, gradFig(lat,lon)); },
+ ()=>num('Uit hoeveel halfronden is de aarde opgebouwd, als je zowel naar de evenaar als naar de nulmeridiaan kijkt?', 4, 'halfronden', 'Het noordelijk, zuidelijk, oostelijk en westelijk halfrond.'),
+],
+};
+
+/* ===== Examen opbouwen ===== */
+function buildExam(){
+  const qs=[];
+  for(const t of Object.keys(QUOTA)){
+    shuffle(BANK[t].map((_,i)=>i)).slice(0,QUOTA[t]).forEach(i=>{
+      let q, tries=0;
+      do { q=BANK[t][i](); tries++; } while(tries<15 && qs.some(o=>plain(o.text)===plain(q.text) && (o.svg||'')===(q.svg||'')));
+      q.topic=t; q.gid=t+i; qs.push(q); });
+  }
+  return qs;
+}
+const parseNum = s => { if(s==null) return NaN; const t=String(s).replace(/[\s. ]/g,'').replace(',','.').replace(/[a-z]+$/i,''); return /^-?\d+(\.\d+)?$/.test(t)?parseFloat(t):NaN; };
+const isAnswered = a => a!=null && !(typeof a==='string' && !a.trim());
+function isCorrect(q,a){ if(a===NVT||!isAnswered(a)) return false; if(q.type==='mc') return a===q.correct; return parseNum(a)===q.answer; }
+const fmtAnswer = (q,a) => !isAnswered(a)?'—':a===NVT?'Niet van toepassing':q.type==='mc'?esc(plain(q.choices[a])):esc(a)+' '+q.unit;
+const fmtCorrect = q => q.type==='mc'?esc(plain(q.choices[q.correct])):q.answer+' '+q.unit;
+const plainQ = q => plain(q.text).slice(0,120);
+
+/* ===== Opslag ===== */
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(KEY+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(KEY+k,JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(KEY+k); }catch(e){} }
+};
+let S = store.get('state', null);
+const save = () => store.set('state', S);
+
+/* ===== Uitslag doorsturen (ntfy) ===== */
+async function flushResults(){
+  const q=store.get('outbox',[]); if(!q.length) return;
+  const rest=[];
+  for(const msg of q){
+    try{ const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify(msg)}); if(!r.ok) rest.push(msg); }
+    catch(e){ rest.push(msg); }
+  }
+  store.set('outbox',rest);
+  const el=document.getElementById('sendstate');
+  if(el) el.textContent = rest.length ? 'Uitslag nog niet doorgestuurd (geen verbinding?). Dat wordt later opnieuw geprobeerd.' : 'Uitslag doorgestuurd.';
+}
+function queueResult(){
+  const r=S.result;
+  const per=Object.keys(TOPICS).map(t=>`${TOPICS[t]}: ${r.per[t][0]}/${r.per[t][1]}${r.per[t][2]?` (+${r.per[t][2]} n.v.t.)`:''}`).join('\n');
+  const fout=[], nvt=[];
+  S.questions.forEach((q,i)=>{ const a=S.answers[i];
+    if(a===NVT) nvt.push(`V${i+1} (${TOPICS[q.topic]}): ${plainQ(q)}`);
+    else if(!isCorrect(q,a)) fout.push(`V${i+1}: ${plainQ(q)}\n   gaf: ${isAnswered(a)?plain(fmtAnswer(q,a)):'niets'} — juist: ${plain(fmtCorrect(q))}`); });
+  const msg={topic:NTFY_TOPIC,
+    title:`Aardrijkskunde: ${r.score}/${r.counted} (${r.pct}%)${r.nvt?` · ${r.nvt} n.v.t.`:''}`,
+    message:(`${new Date(r.end).toLocaleString('nl-BE')} · duur ${r.min} min\n\n${per}`+
+      (nvt.length?`\n\nNiet van toepassing (telt niet mee):\n${nvt.join('\n')}`:'')+
+      (fout.length?`\n\nFout:\n${fout.join('\n')}`:'\n\nAlles juist!')).slice(0,3900),
+    tags:[r.pct>=50?'white_check_mark':'x'], priority:3};
+  const q=store.get('outbox',[]); q.push(msg); store.set('outbox',q);
+}
+
+/* ===== Schermen ===== */
+const app=document.getElementById('app');
+function render(){
+  if(!S || !S.questions) return renderStart();
+  if(S.finished) return S.reviewing ? renderReview() : renderResult();
+  renderQuestion();
+}
+function renderStart(){
+  const hist=store.get('hist',[]), n=Object.values(QUOTA).reduce((a,b)=>a+b,0);
+  app.innerHTML=`<div class="card">
+    <h2>Proefexamen</h2>
+    <p class="muted">Leerstof: legende en landschapselementen, een kaart oriënteren en situeren, referentiekaarten (België, de wereld, Europa) en hoofdstuk 10: de wereld verdeeld.</p>
+    <ul class="topics">${Object.keys(QUOTA).map(t=>`<li>${TOPICS[t]}: ${QUOTA[t]} vragen</li>`).join('')}</ul>
+    <p class="small muted">${n} vragen, geen tijdslimiet, zonder atlas. Elk proefexamen heeft andere vragen. Je mag terugbladeren tot je indient.<br>
+    Krijg je een vraag over iets dat je <b>niet moest kennen</b>? Kies dan “Niet van toepassing”. Die vraag telt niet mee voor je score.</p>
+    <div class="row"><span></span><button class="pri" id="go">Start proefexamen</button></div>
+    ${hist.length?`<div class="hist"><b>Vorige pogingen</b><table class="tbl">${hist.slice(-8).reverse().map(h=>`<tr><td>${new Date(h.d).toLocaleDateString('nl-BE')} ${new Date(h.d).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'})}</td><td>${h.s}/${h.n} (${h.p}%)${h.v?` · ${h.v} n.v.t.`:''}</td></tr>`).join('')}</table></div>`:''}
+  </div>`;
+  document.getElementById('go').onclick=()=>{ S={questions:buildExam(), answers:[], cur:0, start:Date.now(), finished:false}; save(); render(); };
+}
+function renderQuestion(){
+  const n=S.questions.length, i=S.cur, q=S.questions[i], a=S.answers[i];
+  const answered=S.answers.filter(isAnswered).length;
+  const body = q.type==='mc'
+    ? `<div class="choices">${q.choices.map((c,k)=>`<button class="choice ${a===k?'sel':''}" data-k="${k}"><span class="k">${'ABCDE'[k]}</span><span>${c}</span></button>`).join('')}</div>`
+    : `<div class="numrow"><input type="text" inputmode="numeric" id="inp" placeholder="antwoord" value="${isAnswered(a)&&a!==NVT?esc(a):''}" autocomplete="off"><b>${q.unit}</b></div><div class="hint">Typ alleen het getal.</div>`;
+  app.innerHTML=`<div class="bar"><i style="width:${answered/n*100}%"></i></div>
+   <div class="card">
+    <span class="tag">${TOPICS[q.topic]}</span>
+    <div class="muted small">Vraag ${i+1} van ${n}</div>
+    <div class="qtext">${q.text}</div>${q.svg||''}${body}
+    <button class="nvtbtn ${a===NVT?'sel':''}" id="nvt">${a===NVT?'✓ ':''}Niet van toepassing: dit moest ik niet kennen (telt niet mee)</button>
+    <div class="row"><button id="prev" ${i===0?'disabled':''}>← Vorige</button>
+      ${i<n-1?`<button class="pri" id="next">Volgende →</button>`:`<button class="pri" id="done">Indienen</button>`}</div>
+    <div class="dots">${S.questions.map((_,k)=>`<button data-go="${k}" class="${S.answers[k]===NVT?'nv':isAnswered(S.answers[k])?'dans':''} ${k===i?'cur':''}">${k+1}</button>`).join('')}</div>
+   </div>`;
+  app.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{ S.answers[i]=+b.dataset.k; save(); renderQuestion(); });
+  const inp=document.getElementById('inp');
+  if(inp){ inp.oninput=()=>{ S.answers[i]=inp.value; save(); document.querySelector(`[data-go="${i}"]`).classList.toggle('dans',isAnswered(inp.value)); };
+           inp.onkeydown=e=>{ if(e.key==='Enter') (document.getElementById('next')||document.getElementById('done')).click(); };
+           if(matchMedia('(pointer:fine)').matches) inp.focus(); }
+  document.getElementById('nvt').onclick=()=>{ S.answers[i]= S.answers[i]===NVT ? null : NVT; save(); renderQuestion(); };
+  const go=k=>{ S.cur=k; save(); renderQuestion(); window.scrollTo(0,0); };
+  document.getElementById('prev').onclick=()=>go(i-1);
+  const nx=document.getElementById('next'); if(nx) nx.onclick=()=>go(i+1);
+  const dn=document.getElementById('done'); if(dn) dn.onclick=finish;
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+}
+function finish(){
+  const n=S.questions.length, open=n-S.questions.filter((_,i)=>isAnswered(S.answers[i])).length;
+  if(open>0 && !confirm(`Je hebt nog ${open} vra${open>1?'gen':'ag'} niet beantwoord. Toch indienen?`)) return;
+  const per={}; Object.keys(TOPICS).forEach(t=>per[t]=[0,0,0]);
+  let score=0, nvt=0;
+  S.questions.forEach((q,i)=>{ const a=S.answers[i];
+    if(a===NVT){ nvt++; per[q.topic][2]++; return; }
+    per[q.topic][1]++; if(isCorrect(q,a)){ score++; per[q.topic][0]++; } });
+  const counted=n-nvt, end=Date.now();
+  S.result={score, counted, nvt, pct:counted?Math.round(score/counted*100):0, per, end, min:Math.max(1,Math.round((end-S.start)/60000))};
+  S.finished=true; S.reviewing=false; save();
+  const h=store.get('hist',[]); h.push({d:end,s:score,n:counted,p:S.result.pct,v:nvt}); store.set('hist',h);
+  queueResult(); render(); window.scrollTo(0,0); flushResults();
+}
+function renderResult(){
+  const r=S.result, p=r.pct;
+  const col=p>=50?'var(--ok)':'var(--bad)', bg=p>=50?'var(--okbg)':'var(--badbg)';
+  const msg=!r.counted?'Je hebt alle vragen op “niet van toepassing” gezet.':p>=85?'Uitstekend!':p>=70?'Goed bezig!':p>=50?'Geslaagd, maar er is nog werk.':'Nog even oefenen. Bekijk zeker je fouten.';
+  app.innerHTML=`<div class="card">
+    <div class="score"><div class="ring" style="background:${bg};color:${col}">${r.score}/${r.counted}</div>
+      <div><h2>${p}%</h2><p>${msg}</p><p class="small muted">Duur: ${r.min} min${r.nvt?` · ${r.nvt} vra${r.nvt>1?'gen':'ag'} niet van toepassing (telt niet mee)`:''}</p></div></div>
+    <table class="tbl">${Object.keys(TOPICS).map(t=>`<tr><td>${TOPICS[t]}</td><td>${r.per[t][0]} / ${r.per[t][1]}${r.per[t][2]?` <span class="muted small">(+${r.per[t][2]} n.v.t.)</span>`:''}</td></tr>`).join('')}</table>
+    <div class="row"><button id="new">Nieuw proefexamen</button><button class="pri" id="rev">Bekijk mijn antwoorden</button></div>
+    <p class="small muted" id="sendstate"></p>
+  </div>`;
+  document.getElementById('rev').onclick=()=>{ S.reviewing=true; save(); render(); window.scrollTo(0,0); };
+  document.getElementById('new').onclick=()=>{ S=null; store.del('state'); render(); window.scrollTo(0,0); };
+}
+function renderReview(){
+  const r=S.result;
+  app.innerHTML=`<div class="card"><div class="row" style="margin-top:0"><b>Jouw antwoorden · ${r.score}/${r.counted}</b><button id="back">← Uitslag</button></div></div>`+
+   S.questions.map((q,i)=>{ const a=S.answers[i], nv=a===NVT, ok=!nv&&isCorrect(q,a);
+     const cls=nv?'nv':ok?'ok':'bad', verd=nv?'Niet van toepassing (telt niet mee)':ok?'✓ Juist':'✗ Fout';
+     return `<div class="card rev ${cls}"><span class="tag">${TOPICS[q.topic]}</span>
+       <div class="verd">Vraag ${i+1} · ${verd}</div>
+       <div class="qtext">${q.text}</div>${q.svg||''}
+       <div class="ans mine"><b>Jouw antwoord:</b> ${fmtAnswer(q,a)}</div>
+       ${ok?'':`<div class="ans right"><b>Juist antwoord:</b> ${fmtCorrect(q)}</div>`}
+       <div class="uitleg">${q.uitleg}</div></div>`; }).join('')+
+   `<div class="row"><button id="back2">← Uitslag</button><button class="pri" id="new">Nieuw proefexamen</button></div>`;
+  const back=()=>{ S.reviewing=false; save(); render(); window.scrollTo(0,0); };
+  document.getElementById('back').onclick=back; document.getElementById('back2').onclick=back;
+  document.getElementById('new').onclick=()=>{ S=null; store.del('state'); render(); window.scrollTo(0,0); };
+}
+render();
+flushResults();
+</script>
+</body>
+</html>
